@@ -13,6 +13,11 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def initials(text: str) -> str:
+    """Upper-case first characters of the words, joined: "ada lovelace" -> "AL"."""
+    return "".join(word[0] for word in text.split()).upper()
+
+
 def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
     """Text cut to at most `limit` characters, ending in `ellipsis` when it was cut."""
     if limit < 0:

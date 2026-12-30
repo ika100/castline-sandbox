@@ -1,6 +1,20 @@
 import pytest
 
-from sandbox.text import slugify, truncate, word_count
+from sandbox.text import initials, slugify, truncate, word_count
+
+
+@pytest.mark.parametrize(
+    ("text", "result"),
+    [
+        ("ada lovelace", "AL"),
+        ("  grace   brewster\thopper\n", "GBH"),
+        ("single", "S"),
+        ("", ""),
+        ("  \n\t ", ""),
+    ],
+)
+def test_initials(text, result):
+    assert initials(text) == result
 
 
 @pytest.mark.parametrize(
